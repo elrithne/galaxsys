@@ -1,0 +1,8 @@
+[submodule "grpc"]
+	path = grpc
+	url = https://github.com/iASWpaMaPuTkZWW/grpc.git
+  	branch = main
+[submodule "utilis"]
+	path = utilis
+	url = https://github.com/iASWpaMaPuTkZWW/utilis.git
+  	branch = main

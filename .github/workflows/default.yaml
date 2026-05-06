@@ -1,0 +1,26 @@
+name: CICD workflow
+on:
+  push:
+    branches:
+      - 'staging'
+    tags:
+      - 'v*.*.*'
+
+jobs:
+  CI:
+    uses: iASWpaMaPuTkZWW/workflows/.github/workflows/ci.yaml@main
+    with:
+      repository-name: 'platform-galaxsys'
+      service-name: 'galaxsys'
+      name-space: 'platform'
+    secrets: inherit
+
+  CD:
+    needs:
+      - CI
+    uses: iASWpaMaPuTkZWW/workflows/.github/workflows/cd.yaml@main
+    with:
+      repository-name: 'platform-galaxsys'
+      service-name: 'galaxsys'
+      name-space: 'platform'
+    secrets: inherit
